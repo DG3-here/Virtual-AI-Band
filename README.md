@@ -92,14 +92,10 @@ Needs a webcam and speakers. The hand and face models download on first run.
 
 ## <img src="docs/icons/check.svg" width="28" align="top"> Measured results
 
-<div align="center">
-
 | Pluck recall | False triggers | Gesture inference | 3D band render |
-|:---:|:---:|:---:|:---:|
+|---|---|---|---|
 | **100%** | **under 1%** | **0.02 ms** | **about 6 ms** |
 | simulated strums | at 4 px jitter | per hand, NumPy | per frame |
-
-</div>
 
 Numbers come from `benchmark.py` (a simulation) and timing scripts in this repo. Live feel depends on your camera and speakers.
 
