@@ -4,21 +4,14 @@
 
 <br>
 
-[![Live site](https://img.shields.io/badge/live%20site-ai--virtual--orchestra.vercel.app-5be37d?style=for-the-badge&labelColor=0b0d14)](https://ai-virtual-orchestra.vercel.app)
-![Python](https://img.shields.io/badge/python-3.12-4aa8ff?style=for-the-badge&labelColor=0b0d14)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-hands%20%2B%20face-ff7ad9?style=for-the-badge&labelColor=0b0d14)
-![NumPy](https://img.shields.io/badge/audio%20%26%203D-pure%20NumPy-ffc24a?style=for-the-badge&labelColor=0b0d14)
+[![Live site](https://img.shields.io/badge/live%20site-ai--virtual--orchestra.vercel.app-6d7cff?style=for-the-badge&labelColor=0b0d14)](https://ai-virtual-orchestra.vercel.app)
+![Python](https://img.shields.io/badge/python-3.12-4f7be8?style=for-the-badge&labelColor=0b0d14)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-hands%20%2B%20face-9b6fe0?style=for-the-badge&labelColor=0b0d14)
+![NumPy](https://img.shields.io/badge/audio%20%26%203D-pure%20NumPy-c9973f?style=for-the-badge&labelColor=0b0d14)
 
 **A real-time computer vision instrument.** Your webcam tracks every finger of both hands and your face.<br>
 Play guitar, drums and piano in mid-air, or let a band of five AI buddies play for you.
 
-</div>
-
-<br>
-
-<div align="center">
-<img src="site/img/piano.jpg" alt="The interface: instrument tabs, the band stage and a piano keyboard" width="92%">
-<br><sub>The interface, rendered without a camera feed. In the app this is drawn over your live webcam image.</sub>
 </div>
 
 <br>
@@ -50,21 +43,6 @@ Play guitar, drums and piano in mid-air, or let a band of five AI buddies play f
 
 ## <img src="docs/icons/music.svg" width="28" align="top"> Instruments
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="site/img/drums.jpg" width="100%"><br>
-<img src="docs/icons/drum.svg" width="22" align="top"> <b>Drums</b><br>
-<sub>Eight pads. Strike with any fingertip or fist. Faster strike, louder hit.</sub>
-</td>
-<td width="50%" valign="top">
-<img src="site/img/auto.jpg" width="100%"><br>
-<img src="docs/icons/play.svg" width="22" align="top"> <b>AI plays all</b><br>
-<sub>Hands off. The band builds intro, verse, chorus and verse on its own. Press <kbd>K</kbd> to change key.</sub>
-</td>
-</tr>
-</table>
-
 | | Instrument | How you play it |
 |---|---|---|
 | <img src="docs/icons/guitar.svg" width="26"> | **Guitar** | Pinch thumb and index, drag and release to draw a string. Swipe a fingertip across it. Longer string, lower note. |
@@ -75,10 +53,6 @@ Play guitar, drums and piano in mid-air, or let a band of five AI buddies play f
 <br>
 
 ## <img src="docs/icons/band.svg" width="28" align="top"> Meet the band
-
-<div align="center">
-<img src="site/img/band.png" alt="Five cute 3D band buddies on a stage" width="100%">
-</div>
 
 Five buddies drawn by a small **software 3D engine** written for this project (NumPy and OpenCV, no 3D library): Guitarist, Keys, Drummer, Bassist and Soloist. They bounce to the beat, nod on every note and sing along. Pick an instrument and the buddy who covers it sits out. Click any buddy to mute it.
 
