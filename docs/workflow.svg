@@ -1,42 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1f26"/><stop offset="1" stop-color="#262a33"/></linearGradient>
-<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9cfda"/></marker></defs>
-<rect x="1.500" y="1.500" width="1197" height="657" rx="26" fill="url(#bg)" stroke="#4a515e" stroke-width="3"/>
-<text x="40" y="58" font-size="32" font-weight="800" fill="#fff">From webcam to sound, every frame</text>
-<text x="40" y="92" font-size="18" fill="#c9cfda">Four threads keep it immediate: camera, tracking, interface and a real-time audio callback.</text>
-<text x="24" y="134" font-size="17" font-weight="800" fill="#5fb7a8" letter-spacing="3">YOU PLAY</text><text x="24" y="520" font-size="17" font-weight="800" fill="#b39ddb" letter-spacing="3">THE BAND LISTENS</text><text x="856.0" y="391.0" font-size="16" fill="#c9cfda">your notes</text><text x="1096.0" y="391.0" font-size="16" fill="#c9cfda">their notes</text><g><rect x="20" y="150" width="204" height="200" rx="22" fill="#2a2f38" stroke="#5fb7a8" stroke-width="2.5"/>
-<circle cx="122.0" cy="200" r="30" fill="#5fb7a8" fill-opacity=".2"/>
-<g transform="translate(104.0,182) scale(1.5)" fill="none" stroke="#5fb7a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></g>
-<text x="122.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">Webcam</text>
-<text x="122.0" y="293" text-anchor="middle" font-size="17" fill="#c9cfda">latest frame only</text>
-<text x="122.0" y="317" text-anchor="middle" font-size="17" fill="#c9cfda">capture thread</text></g><g><rect x="260" y="150" width="204" height="200" rx="22" fill="#2a2f38" stroke="#7f9cf5" stroke-width="2.5"/>
-<circle cx="362.0" cy="200" r="30" fill="#7f9cf5" fill-opacity=".2"/>
-<g transform="translate(344.0,182) scale(1.5)" fill="none" stroke="#7f9cf5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5a1.5 1.5 0 013 0V11m0-4.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1.5a6 6 0 01-4.6-2.2L4 15.5a1.6 1.6 0 012.4-2L8 15"/></g>
-<text x="362.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">MediaPipe</text>
-<text x="362.0" y="293" text-anchor="middle" font-size="17" fill="#c9cfda">2 hands, 21 points</text>
-<text x="362.0" y="317" text-anchor="middle" font-size="17" fill="#c9cfda">face, 478 points</text></g><g><rect x="500" y="150" width="204" height="200" rx="22" fill="#2a2f38" stroke="#7f9cf5" stroke-width="2.5"/>
-<circle cx="602.0" cy="200" r="30" fill="#7f9cf5" fill-opacity=".2"/>
-<g transform="translate(584.0,182) scale(1.5)" fill="none" stroke="#7f9cf5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 3 12 3-16 3 14 2-4h4"/></g>
-<text x="602.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">Smoothing</text>
-<text x="602.0" y="293" text-anchor="middle" font-size="17" fill="#c9cfda">One Euro filter</text>
-<text x="602.0" y="317" text-anchor="middle" font-size="17" fill="#c9cfda">hand identity</text></g><g><rect x="740" y="150" width="204" height="200" rx="22" fill="#2a2f38" stroke="#b39ddb" stroke-width="2.5"/>
-<circle cx="842.0" cy="200" r="30" fill="#b39ddb" fill-opacity=".2"/>
-<g transform="translate(824.0,182) scale(1.5)" fill="none" stroke="#b39ddb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 2.800A3 3 0 005 13a3 3 0 002 4.500A3 3 0 0012 19V5a3 3 0 00-3-1zM15 4a3 3 0 013 3 3 3 0 012 2.800A3 3 0 0119 13a3 3 0 01-2 4.500A3 3 0 0112 19"/></g>
-<text x="842.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">Play logic</text>
-<text x="842.0" y="293" text-anchor="middle" font-size="17" fill="#c9cfda">pluck, strike, zones</text>
-<text x="842.0" y="317" text-anchor="middle" font-size="17" fill="#c9cfda">pose classifier</text></g><g><rect x="980" y="150" width="204" height="200" rx="22" fill="#2a2f38" stroke="#e0b872" stroke-width="2.5"/>
-<circle cx="1082.0" cy="200" r="30" fill="#e0b872" fill-opacity=".2"/>
-<g transform="translate(1064.0,182) scale(1.5)" fill="none" stroke="#e0b872" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g>
-<text x="1082.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">Audio engine</text>
-<text x="1082.0" y="293" text-anchor="middle" font-size="17" fill="#c9cfda">synthesis, 48 voices</text>
-<text x="1082.0" y="317" text-anchor="middle" font-size="17" fill="#c9cfda">vibrato, speakers</text></g><path d="M228 250.0 L256 250.0" stroke="#c9cfda" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M468 250.0 L496 250.0" stroke="#c9cfda" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M708 250.0 L736 250.0" stroke="#c9cfda" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M948 250.0 L976 250.0" stroke="#c9cfda" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><g><rect x="740" y="420" width="204" height="200" rx="22" fill="#2a2f38" stroke="#b39ddb" stroke-width="2.5"/>
-<circle cx="842.0" cy="470" r="30" fill="#b39ddb" fill-opacity=".2"/>
-<g transform="translate(824.0,452) scale(1.5)" fill="none" stroke="#b39ddb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 3 12 3-16 3 14 2-4h4"/></g>
-<text x="842.0" y="532" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">Conductor</text>
-<text x="842.0" y="563" text-anchor="middle" font-size="17" fill="#c9cfda">key, tempo</text>
-<text x="842.0" y="587" text-anchor="middle" font-size="17" fill="#c9cfda">your energy</text></g><g><rect x="980" y="420" width="204" height="200" rx="22" fill="#2a2f38" stroke="#e0b872" stroke-width="2.5"/>
-<circle cx="1082.0" cy="470" r="30" fill="#e0b872" fill-opacity=".2"/>
-<g transform="translate(1064.0,452) scale(1.5)" fill="none" stroke="#e0b872" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2.200-5 5-5s5 2 5 5M12 20c0-3 2.200-5 5-5s5 2 5 5"/></g>
-<text x="1082.0" y="532" text-anchor="middle" font-size="25" font-weight="800" fill="#ffffff">5 AI buddies</text>
-<text x="1082.0" y="563" text-anchor="middle" font-size="17" fill="#c9cfda">drums, bass, keys</text>
-<text x="1082.0" y="587" text-anchor="middle" font-size="17" fill="#c9cfda">guitar, soloist, 3D</text></g><path d="M842.0 354 L842.0 416" stroke="#b39ddb" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M948 520.0 L976 520.0" stroke="#b39ddb" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M1082.0 416 L1082.0 354" stroke="#e0b872" stroke-width="3.5" fill="none" marker-end="url(#ah)"/></svg>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset="1" stop-color="#f6f8fa"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+<rect x="1.500" y="1.500" width="1197" height="657" rx="26" fill="url(#bg)" stroke="#d0d7de" stroke-width="3"/>
+<text x="40" y="58" font-size="32" font-weight="800" fill="#1f2328">From webcam to sound, every frame</text>
+<text x="40" y="92" font-size="18" fill="#57606a">Four threads keep it immediate: camera, tracking, interface and a real-time audio callback.</text>
+<text x="24" y="134" font-size="17" font-weight="800" fill="#1f8a7a" letter-spacing="3">YOU PLAY</text><text x="24" y="520" font-size="17" font-weight="800" fill="#7a55c7" letter-spacing="3">THE BAND LISTENS</text><text x="856.0" y="391.0" font-size="16" fill="#57606a">your notes</text><text x="1096.0" y="391.0" font-size="16" fill="#57606a">their notes</text><g><rect x="20" y="150" width="204" height="200" rx="22" fill="#ffffff" stroke="#1f8a7a" stroke-width="2.5"/>
+<circle cx="122.0" cy="200" r="30" fill="#1f8a7a" fill-opacity=".13"/>
+<g transform="translate(104.0,182) scale(1.5)" fill="none" stroke="#1f8a7a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></g>
+<text x="122.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">Webcam</text>
+<text x="122.0" y="293" text-anchor="middle" font-size="17" fill="#57606a">latest frame only</text>
+<text x="122.0" y="317" text-anchor="middle" font-size="17" fill="#57606a">capture thread</text></g><g><rect x="260" y="150" width="204" height="200" rx="22" fill="#ffffff" stroke="#4a63d6" stroke-width="2.5"/>
+<circle cx="362.0" cy="200" r="30" fill="#4a63d6" fill-opacity=".13"/>
+<g transform="translate(344.0,182) scale(1.5)" fill="none" stroke="#4a63d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5a1.5 1.5 0 013 0V11m0-4.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1.5a6 6 0 01-4.6-2.2L4 15.5a1.6 1.6 0 012.4-2L8 15"/></g>
+<text x="362.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">MediaPipe</text>
+<text x="362.0" y="293" text-anchor="middle" font-size="17" fill="#57606a">2 hands, 21 points</text>
+<text x="362.0" y="317" text-anchor="middle" font-size="17" fill="#57606a">face, 478 points</text></g><g><rect x="500" y="150" width="204" height="200" rx="22" fill="#ffffff" stroke="#4a63d6" stroke-width="2.5"/>
+<circle cx="602.0" cy="200" r="30" fill="#4a63d6" fill-opacity=".13"/>
+<g transform="translate(584.0,182) scale(1.5)" fill="none" stroke="#4a63d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 3 12 3-16 3 14 2-4h4"/></g>
+<text x="602.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">Smoothing</text>
+<text x="602.0" y="293" text-anchor="middle" font-size="17" fill="#57606a">One Euro filter</text>
+<text x="602.0" y="317" text-anchor="middle" font-size="17" fill="#57606a">hand identity</text></g><g><rect x="740" y="150" width="204" height="200" rx="22" fill="#ffffff" stroke="#7a55c7" stroke-width="2.5"/>
+<circle cx="842.0" cy="200" r="30" fill="#7a55c7" fill-opacity=".13"/>
+<g transform="translate(824.0,182) scale(1.5)" fill="none" stroke="#7a55c7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 2.800A3 3 0 005 13a3 3 0 002 4.500A3 3 0 0012 19V5a3 3 0 00-3-1zM15 4a3 3 0 013 3 3 3 0 012 2.800A3 3 0 0119 13a3 3 0 01-2 4.500A3 3 0 0112 19"/></g>
+<text x="842.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">Play logic</text>
+<text x="842.0" y="293" text-anchor="middle" font-size="17" fill="#57606a">pluck, strike, zones</text>
+<text x="842.0" y="317" text-anchor="middle" font-size="17" fill="#57606a">pose classifier</text></g><g><rect x="980" y="150" width="204" height="200" rx="22" fill="#ffffff" stroke="#b9791a" stroke-width="2.5"/>
+<circle cx="1082.0" cy="200" r="30" fill="#b9791a" fill-opacity=".13"/>
+<g transform="translate(1064.0,182) scale(1.5)" fill="none" stroke="#b9791a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g>
+<text x="1082.0" y="262" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">Audio engine</text>
+<text x="1082.0" y="293" text-anchor="middle" font-size="17" fill="#57606a">synthesis, 48 voices</text>
+<text x="1082.0" y="317" text-anchor="middle" font-size="17" fill="#57606a">vibrato, speakers</text></g><path d="M228 250.0 L256 250.0" stroke="#57606a" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M468 250.0 L496 250.0" stroke="#57606a" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M708 250.0 L736 250.0" stroke="#57606a" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M948 250.0 L976 250.0" stroke="#57606a" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><g><rect x="740" y="420" width="204" height="200" rx="22" fill="#ffffff" stroke="#7a55c7" stroke-width="2.5"/>
+<circle cx="842.0" cy="470" r="30" fill="#7a55c7" fill-opacity=".13"/>
+<g transform="translate(824.0,452) scale(1.5)" fill="none" stroke="#7a55c7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 3 12 3-16 3 14 2-4h4"/></g>
+<text x="842.0" y="532" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">Conductor</text>
+<text x="842.0" y="563" text-anchor="middle" font-size="17" fill="#57606a">key, tempo</text>
+<text x="842.0" y="587" text-anchor="middle" font-size="17" fill="#57606a">your energy</text></g><g><rect x="980" y="420" width="204" height="200" rx="22" fill="#ffffff" stroke="#b9791a" stroke-width="2.5"/>
+<circle cx="1082.0" cy="470" r="30" fill="#b9791a" fill-opacity=".13"/>
+<g transform="translate(1064.0,452) scale(1.5)" fill="none" stroke="#b9791a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2.200-5 5-5s5 2 5 5M12 20c0-3 2.200-5 5-5s5 2 5 5"/></g>
+<text x="1082.0" y="532" text-anchor="middle" font-size="25" font-weight="800" fill="#1f2328">5 AI buddies</text>
+<text x="1082.0" y="563" text-anchor="middle" font-size="17" fill="#57606a">drums, bass, keys</text>
+<text x="1082.0" y="587" text-anchor="middle" font-size="17" fill="#57606a">guitar, soloist, 3D</text></g><path d="M842.0 354 L842.0 416" stroke="#7a55c7" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M948 520.0 L976 520.0" stroke="#7a55c7" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path d="M1082.0 416 L1082.0 354" stroke="#b9791a" stroke-width="3.5" fill="none" marker-end="url(#ah)"/></svg>
