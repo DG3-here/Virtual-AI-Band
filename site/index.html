@@ -188,7 +188,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // ---------- instrument tabs
 const INST=[
- {n:'Guitar',img:'band.png',t:'Draw strings in the air',p:'Pinch thumb + index, drag, release, a string appears. Swipe a fingertip across it to pluck. Longer string = lower note.',l:['Karplus-Strong plucked-string synthesis','Side-crossing detection with a dead-band: no missed or double notes','Pose control: peace = power chord, fist = palm-mute']},
+ {n:'Guitar',img:'guitar.jpg',t:'Draw strings in the air',p:'Pinch thumb + index, drag, release, a string appears. Swipe a fingertip across it to pluck. Longer string = lower note.',l:['Karplus-Strong plucked-string synthesis','Side-crossing detection with a dead-band: no missed or double notes','Pose control: peace = power chord, fist = palm-mute']},
  {n:'Drums',img:'drums.jpg',t:'Eight pads, overshoot allowed',p:'Strike a pad with any fingertip or fist. Faster strike = louder.',l:['Swept-path hit test against each pad','Downward entry needs little speed; sideways needs a lot','Synthesized kick, snare, hats, toms, crash and ride']},
  {n:'Piano',img:'piano.jpg',t:'A full keyboard on screen',p:'25 keys (C4 to C6), every key labelled and lit under your fingers.',l:['Hold to sustain, lift to release','Black keys are hit-tested first','Additive synthesis with hammer thump']},
  {n:'AI plays all',img:'auto.jpg',t:'Hands off, the band takes over',p:'Intro → verse → chorus → verse over 16 bars, with a chord strip that follows the song. Press K to change key.',l:['Conductor drives energy and key itself','Soloist improvises scale motifs','All five buddies play, nobody sits out']}

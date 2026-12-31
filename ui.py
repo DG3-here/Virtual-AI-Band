@@ -1,51 +1,40 @@
-"""On-screen interface: instrument tabs, the 3D band stage, hint strip, help. Click targets are rebuilt every frame."""
+"""On-screen interface (light frosted-glass design): top bar with instrument tabs and the band switch,
+a strip of five band cards, an info row and the help sheet. Click targets are rebuilt every frame."""
 import time
 
-import cv2
-
+import theme
 from stage import Stage
+from theme import ACCENT, INK, MUTED, WHITE, glass, rrect, text, text_size
 
-ACCENT = (90, 230, 90)
-WHITE, GREY = (255, 255, 255), (190, 190, 190)
-BAR_H, STAGE_Y0 = 48, 52
-
-
-def stage_height(h):
-    return int(h * 0.20)
-
-
-def play_top(h):
-    """Top of the instrument play area: below the tab bar, the stage and the hint strip."""
-    return STAGE_Y0 + stage_height(h) + 26
-
-
-def _t(img, txt, org, scale=0.6, color=WHITE, thick=2):
-    cv2.putText(img, txt, org, cv2.FONT_HERSHEY_SIMPLEX, scale, color, thick, cv2.LINE_AA)
-
-
-def _panel(img, x0, y0, x1, y1, alpha=0.7, color=(22, 22, 22)):
-    ov = img.copy()
-    cv2.rectangle(ov, (x0, y0), (x1, y1), color, -1)
-    cv2.addWeighted(ov, alpha, img, 1 - alpha, 0, img)
-
+TOP_Y, BAR_H, STAGE_Y0, MARGIN = 10, 50, 70, 10
+INFO_H = 34
 
 HELP = [
     ("INSTRUMENTS", None),
-    ("1-4, Tab, or click a tab", "guitar / drums / piano / AI plays all"),
+    ("1 to 4, Tab, or click a tab", "guitar, drums, piano, AI plays all"),
     ("K", "AI plays all: change the song key"),
     ("AI BAND", None),
-    ("B  or click the button", "band on / off - 5 robot musicians play along"),
-    ("- / =", "band tempo -5 / +5 BPM"),
-    ("click a robot", "mute / unmute that player"),
+    ("B, or the AI Band switch", "band on or off (five buddies play along)"),
+    ("-  /  =", "band tempo down / up by 5 BPM"),
+    ("Click a buddy", "mute or unmute that player"),
     ("PLAYING", None),
-    ("Guitar", "pinch + drag + release = string; swipe = play"),
-    ("Poses (needs trained model)", "peace = power chord, point = octave, fist = mute"),
+    ("Guitar", "pinch, drag and release to make a string; swipe to play"),
+    ("Poses (trained model)", "peace = power chord, point = octave, fist = mute"),
     ("Open your mouth", "vibrato on whatever you play"),
     ("KEYS", None),
-    ("C / U / S", "clear / undo / change scale (guitar)"),
-    ("V / F / G", "vibrato / face mesh / learned pinch gate"),
+    ("C  /  U  /  S", "clear / undo / change scale (guitar)"),
+    ("V  /  F  /  G", "vibrato / face mesh / learned pinch gate"),
     ("H  /  Q", "this help  /  quit"),
 ]
+
+
+def stage_height(h):
+    return int(h * 0.19)
+
+
+def play_top(h):
+    """Top of the instrument play area: below the top bar, the band cards and the info row."""
+    return STAGE_Y0 + stage_height(h) + 8 + INFO_H + 10
 
 
 class UI:
@@ -68,62 +57,104 @@ class UI:
         self.help = not self.help
         self.show_help_until = 0
 
-    # ---- drawn first: the band sits "behind" everything else ----
+    # ---- drawn first: the band sits behind everything else ----
     def draw_stage(self, img):
-        now = time.perf_counter()
-        self._stage_hits = self.stage.draw(img, self.stage_rect, now)
-        x0, y0, x1, y1 = self.stage_rect
-        key, bpm = self.band.status()
-        e = self.band.cond.energy()
-        head = "AI BAND" + (f"   {key}  |  {bpm} BPM" if self.band.enabled else "   off - press B")
-        _t(img, head, (12, y0 + 17), 0.5, ACCENT if self.band.enabled else GREY, 1)
-        if self.band.enabled:
-            _t(img, "song energy" if self.band.cond.autopilot else "your energy", (x1 - 250, y0 + 17), 0.42, GREY, 1)
-            cv2.rectangle(img, (x1 - 160, y0 + 7), (x1 - 12, y0 + 18), (70, 70, 70), -1)
-            cv2.rectangle(img, (x1 - 160, y0 + 7), (x1 - 160 + int(148 * e), y0 + 18), (60, 170, 255), -1)
+        theme.begin_frame(img)
+        self._stage_hits = self.stage.draw(img, self.stage_rect, time.perf_counter())
 
     # ---- drawn last: always readable ----
     def draw_overlay(self, img, s):
         """s: dict(current, fps, latency, vibrato, gesture_text, hint)"""
         self._tab_rects = []
-        x = 8
-        for i, (name, inst) in enumerate(self.instruments.items()):
-            w, cur = 50 + 12 * len(inst.title), name == s["current"]
-            _panel(img, x, 6, x + w, BAR_H - 4, 0.88 if cur else 0.6, ACCENT if cur else (30, 30, 30))
-            _t(img, f"{i + 1}  {inst.title}", (x + 12, 34), 0.68, (0, 0, 0) if cur else WHITE, 2)
-            self._tab_rects.append((x, 6, x + w, BAR_H - 4, ("instrument", name)))
-            x += w + 6
+        y0, y1 = TOP_Y, TOP_Y + BAR_H
+        mid = y0 + (BAR_H - 20) // 2 - 2
+
+        # brand
+        bw = 196
+        glass(img, (MARGIN, y0, MARGIN + bw, y1), r=BAR_H // 2)
+        cx, cy = MARGIN + 28, (y0 + y1) // 2
+        for i, hgt in enumerate((10, 18, 13)):  # little equaliser logo
+            rrect(img, (cx - 11 + i * 8, cy - hgt // 2, cx - 11 + i * 8 + 5, cy + hgt // 2), 2, ACCENT)
+        text(img, "Virtual AI Band", (MARGIN + 52, mid), 17, INK, "bold")
+
+        # tabs
+        x = MARGIN + bw + 12
+        widths = [text_size(inst.title, 15, "semi")[0] + 54 for inst in self.instruments.values()]
+        glass(img, (x, y0, x + sum(widths) + 12, y1), r=BAR_H // 2)
+        tx = x + 6
+        for i, ((name, inst), w) in enumerate(zip(self.instruments.items(), widths)):
+            cur = name == s["current"]
+            rect = (tx, y0 + 5, tx + w, y1 - 5)
+            if cur:
+                rrect(img, rect, (BAR_H - 10) // 2, ACCENT)
+            text(img, str(i + 1), (tx + 16, y0 + 17), 12, (240, 225, 222) if cur else theme.FAINT, "semi")
+            text(img, inst.title, (tx + 32, y0 + 15), 15, WHITE if cur else INK, "semi")
+            self._tab_rects.append((*rect, ("instrument", name)))
+            tx += w
+        x = tx + 12 + 6
+
+        # band switch
         on = self.band.enabled
-        _panel(img, x + 6, 6, x + 206, BAR_H - 4, 0.88, (60, 60, 255) if on else (45, 45, 45))
-        _t(img, f"AI BAND {'ON' if on else 'OFF'}", (x + 22, 34), 0.68, WHITE, 2)
-        self._tab_rects.append((x + 6, 6, x + 206, BAR_H - 4, ("band", None)))
+        sw_w = 148
+        glass(img, (x, y0, x + sw_w, y1), r=BAR_H // 2)
+        text(img, "AI Band", (x + 18, mid), 15, INK, "semi")
+        tr = (x + sw_w - 62, cy - 12, x + sw_w - 16, cy + 12)
+        rrect(img, tr, 12, ACCENT if on else (214, 206, 200))
+        kx = tr[2] - 14 if on else tr[0] + 14
+        theme.circle(img, (kx, cy), 9, WHITE)
+        self._tab_rects.append((x, y0, x + sw_w, y1, ("band", None)))
+
         # status, top right
         lat = s.get("latency")
-        _t(img, f"{s['fps']:.0f} FPS" + (f"  |  {lat}" if lat else ""), (self.w - 290, 22), 0.46, GREY, 1)
+        pw = 272 if s.get("vibrato") is not None else 150
+        px0 = self.w - MARGIN - pw
+        glass(img, (px0, y0, self.w - MARGIN, y1), r=BAR_H // 2)
+        text(img, f"{s['fps']:.0f} FPS", (px0 + 18, y0 + 8), 13, INK, "semi")
+        text(img, lat if lat else "", (px0 + 18, y0 + 26), 11, MUTED, "regular", maxw=120)
         if s.get("vibrato") is not None:
-            _t(img, "vibrato", (self.w - 290, 40), 0.4, GREY, 1)
-            cv2.rectangle(img, (self.w - 228, 31), (self.w - 12, 41), (70, 70, 70), -1)
-            cv2.rectangle(img, (self.w - 228, 31), (self.w - 228 + int(216 * s["vibrato"]), 41), (60, 170, 255), -1)
-        # hint strip under the stage
-        y = STAGE_Y0 + stage_height(self.h)
-        _panel(img, 0, y + 2, self.w, y + 24, 0.6)
-        _t(img, s["hint"], (12, y + 19), 0.55, WHITE, 1)
+            text(img, "Vibrato", (px0 + 146, y0 + 9), 12, MUTED, "medium")
+            theme.meter(img, (px0 + 146, y0 + 30, px0 + pw - 18, y0 + 36), s["vibrato"], ACCENT)
+
+        # info row under the band cards
+        iy0 = STAGE_Y0 + stage_height(self.h) + 8
+        iy1 = iy0 + INFO_H
+        glass(img, (MARGIN, iy0, self.w - MARGIN, iy1), r=INFO_H // 2, alpha=0.7)
+        right = self.w - MARGIN - 18
+        text(img, "H  help", (right, iy0 + 9), 13, MUTED, "semi", "r")
+        right -= text_size("H  help", 13, "semi")[0] + 22
+        if self.band.enabled:
+            key, bpm = self.band.status()
+            e = self.band.cond.energy()
+            theme.meter(img, (right - 90, iy0 + 14, right, iy0 + 20), e, theme.GOOD)
+            lab = "song energy" if self.band.cond.autopilot else "your energy"
+            text(img, lab, (right - 100, iy0 + 9), 12, MUTED, "medium", "r")
+            right -= 100 + text_size(lab, 12, "medium")[0] + 20
+            text(img, f"{key}   {bpm} BPM", (right, iy0 + 9), 13, INK, "semi", "r")
+            right -= text_size(f"{key}   {bpm} BPM", 13, "semi")[0] + 24
+        else:
+            text(img, "Band off, press B", (right, iy0 + 9), 13, MUTED, "semi", "r")
+            right -= text_size("Band off, press B", 13, "semi")[0] + 24
         if s.get("gesture_text"):
-            _t(img, s["gesture_text"], (self.w - 330, y + 19), 0.45, (255, 220, 120), 1)
-        _t(img, "[H] help", (self.w - 90, y + 19), 0.45, GREY, 1)
+            text(img, s["gesture_text"], (right, iy0 + 10), 12, ACCENT, "medium", "r")
+            right -= text_size(s["gesture_text"], 12, "medium")[0] + 24
+        text(img, s["hint"], (MARGIN + 20, iy0 + 9), 14, INK, "medium", maxw=max(100, right - MARGIN - 40))
+
         if self.help or time.perf_counter() < self.show_help_until:
             self._help(img)
 
     def _help(self, img):
-        w, h = 640, 40 + 28 * len(HELP)
-        x0, y0 = (self.w - w) // 2, self.h // 2 - h // 2 + 60
-        _panel(img, x0, y0, x0 + w, y0 + h, 0.85)
-        _t(img, "AI VIRTUAL ORCHESTRA", (x0 + 18, y0 + 30), 0.8, ACCENT, 2)
-        y = y0 + 62
+        w = 700
+        h = 116 + sum(24 if b else 34 for _, b in HELP)
+        x0, y0 = (self.w - w) // 2, max(self.h // 2 - h // 2 + 40, STAGE_Y0)
+        glass(img, (x0, y0, x0 + w, y0 + h), r=26, alpha=0.9)
+        text(img, "Virtual AI Band", (x0 + 32, y0 + 22), 24, INK, "bold")
+        text(img, "Play instruments in mid-air and jam with five AI buddies", (x0 + 32, y0 + 56), 13, MUTED, "regular")
+        y = y0 + 92
         for a, b in HELP:
             if b is None:
-                _t(img, a, (x0 + 18, y), 0.5, (120, 220, 255), 1)
+                text(img, a, (x0 + 32, y + 4), 11, ACCENT, "bold")
+                y += 34
             else:
-                _t(img, a, (x0 + 30, y), 0.5, WHITE, 1)
-                _t(img, b, (x0 + 270, y), 0.5, GREY, 1)
-            y += 24 if b else 28
+                text(img, a, (x0 + 44, y), 14, INK, "semi")
+                text(img, b, (x0 + 290, y), 14, MUTED, "regular", maxw=w - 320)
+                y += 24

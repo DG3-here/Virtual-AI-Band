@@ -3,3 +3,4 @@ mediapipe
 numpy
 sounddevice
 scikit-learn   # only needed to train the gesture model (train_gestures.py)
+pillow

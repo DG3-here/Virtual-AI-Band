@@ -2,6 +2,8 @@
 import math
 
 import cv2
+
+import theme
 import mediapipe as mp
 import numpy as np
 
@@ -45,17 +47,24 @@ def draw_string(img, s, now, label=True):
     wiggle = amp * np.sin(np.pi * t) * math.sin((now - s.last_pluck) * 60)
     pts = (s.p1[None] + t[:, None] * d[None] + wiggle[:, None] * normal[None]).astype(np.int32)
     hot = amp > 1
-    cv2.polylines(img, [pts], False, (80, 255, 255) if hot else (255, 255, 255), 3 if hot else 2, cv2.LINE_AA)
+    cv2.polylines(img, [pts], False, (60, 50, 46), 6 if hot else 5, cv2.LINE_AA)      # soft dark edge for contrast
+    cv2.polylines(img, [pts], False, (96, 190, 250) if hot else (255, 255, 255), 3 if hot else 2, cv2.LINE_AA)
     for e in (s.p1, s.p2):
-        cv2.circle(img, tuple(e.astype(int)), 6, (0, 200, 255), -1, cv2.LINE_AA)
+        c = tuple(e.astype(int))
+        cv2.circle(img, c, 9, (255, 255, 255), -1, cv2.LINE_AA)
+        cv2.circle(img, c, 9, theme.ACCENT, 3, cv2.LINE_AA)
     if label:
         mid = ((s.p1 + s.p2) / 2).astype(int)
-        cv2.putText(img, midi_name(s.midi), (mid[0] + 8, mid[1] - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2, cv2.LINE_AA)
+        name = midi_name(s.midi)
+        tw = theme.text_size(name, 15, "bold")[0]
+        theme.rrect(img, (mid[0] + 10, mid[1] - 34, mid[0] + 10 + tw + 20, mid[1] - 8), 13, (255, 255, 255), 0.92)
+        theme.text(img, name, (mid[0] + 20, mid[1] - 31), 15, theme.ACCENT, "bold")
 
 
 def draw_preview(img, p1, p2):
-    cv2.line(img, tuple(np.int32(p1)), tuple(np.int32(p2)), (0, 255, 0), 2, cv2.LINE_AA)
-    cv2.circle(img, tuple(np.int32(p1)), 8, (0, 255, 0), 2, cv2.LINE_AA)
+    cv2.line(img, tuple(np.int32(p1)), tuple(np.int32(p2)), (60, 50, 46), 5, cv2.LINE_AA)
+    cv2.line(img, tuple(np.int32(p1)), tuple(np.int32(p2)), (255, 255, 255), 2, cv2.LINE_AA)
+    cv2.circle(img, tuple(np.int32(p1)), 10, theme.ACCENT, 3, cv2.LINE_AA)
 
 
 def _text(img, txt, org, scale=0.7, color=(255, 255, 255), thick=2):

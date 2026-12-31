@@ -435,17 +435,28 @@ def test_ui_click_targets_and_stage():
     img = np.zeros((720, 1280, 3), np.uint8)
     ui.draw_stage(img)
     ui.draw_overlay(img, {"current": "guitar", "fps": 30, "hint": "x", "vibrato": None})
-    assert ui.hit(20, 30) == ("instrument", "guitar") and ui.hit(200, 30) == ("instrument", "drums")
-    assert ui.hit(700, 30) == ("band", None)
-    assert ui.hit(100, 150) == ("agent", STAGE_ORDER[0]) and ui.hit(640, 150) == ("agent", "Drummer")
+    tabs = {act[1]: r for *r, act in ui._tab_rects if act[0] == "instrument"}
+    mid = lambda r: ((r[0] + r[2]) // 2, (r[1] + r[3]) // 2)
+    assert list(tabs) == ["guitar", "drums", "piano", "auto"]
+    assert ui.hit(*mid(tabs["guitar"])) == ("instrument", "guitar") and ui.hit(*mid(tabs["auto"])) == ("instrument", "auto")
+    band_btn = [r for *r, act in ui._tab_rects if act[0] == "band"][0]
+    assert ui.hit(*mid(band_btn)) == ("band", None)
+    ys = (ui.stage_rect[1] + ui.stage_rect[3]) // 2
+    assert ui.hit(130, ys) == ("agent", STAGE_ORDER[0]) and ui.hit(640, ys) == ("agent", "Drummer")
     assert ui.hit(640, 500) is None                                              # play area is not clickable
-    assert play_top(720) == 52 + stage_height(720) + 26 and ctx.area[1] < 300
+    assert play_top(720) == ui.stage_rect[3] + 8 + 34 + 10 and ctx.area[1] < 300
     # every mood renders, and a sitting-out / muted player is visibly different from an active one
     band.enabled = True
-    base = img.copy(); Stage(band).draw(base, (0, 52, 1280, 196), time.perf_counter()); on = base[60:196].copy()
+    x0, ry0, x1, ry1 = ui.stage_rect
+    base = img.copy(); ui.draw_stage(base); on = base[ry0:ry1].copy()
     band.agents[0].sits_out = True; band.agents[1].muted = True
-    out = img.copy(); Stage(band).draw(out, (0, 52, 1280, 196), time.perf_counter())
-    assert np.abs(out[60:196].astype(int) - on.astype(int)).mean() > 0.5
+    out = img.copy(); ui.draw_stage(out)
+    assert np.abs(out[ry0:ry1].astype(int) - on.astype(int)).mean() > 0.5
+    import theme                                                                  # themed drawing helpers stay inside the frame
+    edge = np.zeros((40, 60, 3), np.uint8)
+    theme.rrect(edge, (-10, -10, 30, 30), 8, (255, 255, 255)); theme.text(edge, "edge", (50, 30), 20); theme.glass(edge, (40, 20, 90, 70), 10)
+    assert edge.any()
+    ui.help = True; ui.draw_overlay(out, {"current": "drums", "fps": 30, "hint": "x", "vibrato": 0.5, "latency": "9 ms"})  # help sheet renders
     mood, pulse, beat = figure_state(band.agents[0], band, time.perf_counter())
     assert mood == "out" and pulse == 0.0
     # arm IK keeps bone lengths and clamps unreachable targets

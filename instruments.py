@@ -4,6 +4,7 @@ import numpy as np
 import cv2
 
 import render
+import theme
 from gestures import DrawGesture
 from pluck import PluckDetector
 from theory import chord_name
@@ -214,10 +215,10 @@ class Drums(Instrument):
     name, title = "drums", "Drums"
     hint = "Strike the pads with your fingertips or fists - hit down, overshooting is fine."
     # (name, x fraction, y fraction, radius in px when the play area is 465 px tall, colour BGR)
-    LAYOUT = [("crash", .10, .20, 70, (60, 200, 255)), ("hihat", .18, .64, 68, (80, 230, 230)),
-              ("tom1", .38, .22, 74, (255, 150, 60)), ("tom2", .54, .22, 74, (255, 110, 110)),
-              ("ride", .79, .19, 74, (80, 220, 160)), ("snare", .34, .70, 84, (240, 240, 240)),
-              ("floor", .75, .62, 79, (200, 120, 255)), ("kick", .55, .78, 93, (70, 70, 255))]
+    LAYOUT = [("crash", .10, .20, 70, (99, 179, 237)), ("hihat", .18, .64, 68, (150, 200, 140)),
+              ("tom1", .38, .22, 74, (235, 170, 110)), ("tom2", .54, .22, 74, (230, 130, 140)),
+              ("ride", .79, .19, 74, (170, 205, 110)), ("snare", .34, .70, 84, (190, 190, 196)),
+              ("floor", .75, .62, 79, (190, 130, 220)), ("kick", .55, .78, 93, (110, 110, 235))]
 
     def __init__(self, ctx):
         super().__init__(ctx)
@@ -234,16 +235,16 @@ class Drums(Instrument):
             self.flash[zi] = now
 
     def draw(self, img, now):
-        def shapes(ov):
-            for i, (n, c, col) in enumerate(self.pads):
-                f = max(0.0, 1 - (now - self.flash.get(i, -9)) / 0.25)
-                cv2.circle(ov, (int(c.cx), int(c.cy)), int(c.r), col, -1, cv2.LINE_AA)
-                if f > 0:
-                    cv2.circle(ov, (int(c.cx), int(c.cy)), int(c.r * (1 + 0.15 * (1 - f))), (255, 255, 255), -1, cv2.LINE_AA)
-        _overlay(img, shapes, 0.30)
-        for n, c, col in self.pads:
-            cv2.circle(img, (int(c.cx), int(c.cy)), int(c.r), col, 3, cv2.LINE_AA)
-            _label(img, n.upper(), (int(c.cx) - 7 * len(n) - 2, int(c.cy) + 6), 0.55)
+        for i, (n, c, col) in enumerate(self.pads):
+            f = max(0.0, 1 - (now - self.flash.get(i, -9)) / 0.25)
+            ctr, r = (c.cx, c.cy), c.r
+            theme.circle(img, (ctr[0], ctr[1] + 6), r, (60, 50, 45), alpha=0.10)                 # soft shadow
+            theme.circle(img, ctr, r, theme.soft(col, 0.82), alpha=0.58 + 0.3 * f)
+            theme.circle(img, ctr, r - 7, theme.soft(col, 0.9), alpha=0.35, ring=None)
+            theme.circle(img, ctr, r * (1 + 0.06 * f), col, alpha=0.0, ring=theme.mix(col, theme.INK, 0.12), ring_w=4 if f < 0.3 else 6)
+            if f > 0:
+                theme.circle(img, ctr, r, col, alpha=0.55 * f)
+            theme.text(img, n.upper(), (c.cx, c.cy - 11), 17, theme.mix(col, theme.INK, 0.65), "bold", "c")
 
 
 # ---- piano -------------------------------------------------------------------------------------
@@ -298,24 +299,20 @@ class Piano(Instrument):
         x0, x1, top, bot = self.geom
         hover = {z for z in self.tracker.inside.values() if z is not None}
         isblack = lambda m: m % 12 in (1, 3, 6, 8, 10)
-        whites = [(i, k) for i, k in enumerate(self.keys) if not isblack(k[0])]
-        blacks = [(i, k) for i, k in enumerate(self.keys) if isblack(k[0])]
-        def body(ov):
-            cv2.rectangle(ov, (int(x0), int(top) - 16), (int(x1), int(bot) + 8), (20, 20, 24), -1)   # fallboard / backing
-            for i, (m, r) in whites:
-                col = (255, 200, 90) if i in self.held else (255, 235, 200) if i in hover else (248, 248, 248)
-                cv2.rectangle(ov, (int(r.x0) + 1, int(r.y0)), (int(r.x1) - 1, int(r.y1)), col, -1)
-            for i, (m, r) in blacks:
-                col = (255, 150, 30) if i in self.held else (90, 80, 70) if i in hover else (28, 28, 30)
-                cv2.rectangle(ov, (int(r.x0), int(r.y0)), (int(r.x1), int(r.y1)), col, -1)
-        _overlay(img, body, 0.86)
-        for i, (m, r) in whites:
-            cv2.rectangle(img, (int(r.x0), int(r.y0)), (int(r.x1), int(r.y1)), (70, 70, 70), 1, cv2.LINE_AA)
+        theme.glass(img, (int(x0) + 4, int(top) - 18, int(x1) - 4, int(bot) + 8), r=18, alpha=0.8)
+        for i, (m, r) in enumerate(self.keys):
+            if isblack(m):
+                continue
+            held, near = i in self.held, i in hover
+            col = theme.mix(theme.ACCENT, theme.WHITE, 0.62) if held else (252, 240, 236) if near else theme.WHITE
+            theme.rrect(img, (r.x0 + 1, r.y0, r.x1 - 1, r.y1), 7, col, alpha=0.95, border=theme.LINE)
             letter = self.NOTE_LETTERS[m % 12] + (str(m // 12 - 1) if m % 12 == 0 else "")
-            cv2.putText(img, letter, (int(r.x0 + r.x1) // 2 - 7 * len(letter), int(r.y1) - 14), cv2.FONT_HERSHEY_SIMPLEX, 0.65,
-                        (255, 110, 20) if i in self.held else (90, 90, 90), 2, cv2.LINE_AA)
-        for i, (m, r) in blacks:
-            cv2.rectangle(img, (int(r.x0), int(r.y0)), (int(r.x1), int(r.y1)), (0, 0, 0), 1, cv2.LINE_AA)
+            theme.text(img, letter, ((r.x0 + r.x1) / 2, r.y1 - 30), 15, theme.ACCENT if held else theme.MUTED, "semi", "c")
+        for i, (m, r) in enumerate(self.keys):
+            if not isblack(m):
+                continue
+            col = theme.ACCENT if i in self.held else (96, 86, 82) if i in hover else (62, 54, 50)
+            theme.rrect(img, (r.x0, r.y0, r.x1, r.y1), 6, col, alpha=0.96)
 
 
 # ---- AI plays all ------------------------------------------------------------------------------
@@ -333,24 +330,28 @@ class AutoBand(Instrument):
         x0, y0, x1, y1 = self.ctx.area
         key = band.cond.eff_key
         bar, step = band.position
-        w = (x1 - x0) / 4
-        yy0, yy1 = int(y1 - 120), int(y1 - 24)
-        ov = img.copy()
-        for i in range(4):
-            cur = i == bar % 4
-            r = (int(x0 + i * w + 8), yy0, int(x0 + (i + 1) * w - 8), yy1)
-            cv2.rectangle(ov, r[:2], r[2:], (255, 150, 70) if cur else (35, 35, 35), -1)
-        cv2.addWeighted(ov, 0.72, img, 0.28, 0, img)
-        for i in range(4):
-            cur = i == bar % 4
-            cx = int(x0 + (i + 0.5) * w)
-            name = chord_name(key, i)
-            sz = 1.5 if cur else 1.1
-            tw = cv2.getTextSize(name, cv2.FONT_HERSHEY_SIMPLEX, sz, 3)[0][0]
-            cv2.putText(img, name, (cx - tw // 2, yy0 + 52), cv2.FONT_HERSHEY_SIMPLEX, sz, (255, 255, 255) if cur else (170, 170, 170), 3, cv2.LINE_AA)
+        n, gap = 4, 14
+        w = (x1 - x0 - 2 * 14 - gap * (n - 1)) / n
+        yy0, yy1 = int(y1 - 150), int(y1 - 26)
+        sec = band.cond.section
+        if sec:
+            theme.glass(img, (int(x0) + 14, yy0 - 46, int(x0) + 14 + 190, yy0 - 12), r=17, alpha=0.8)
+            theme.text(img, "Section", (int(x0) + 30, yy0 - 38), 12, theme.MUTED, "medium")
+            theme.text(img, sec.capitalize(), (int(x0) + 90, yy0 - 40), 16, theme.INK, "bold")
+        for i in range(n):
+            cur = i == bar % n
+            r = (int(x0 + 14 + i * (w + gap)), yy0, int(x0 + 14 + i * (w + gap) + w), yy1)
+            cx = (r[0] + r[2]) // 2
+            if cur:
+                theme.rrect(img, (r[0], r[1] + 4, r[2], r[3] + 4), 24, (60, 40, 40), 0.16)
+                theme.rrect(img, r, 24, theme.ACCENT, border=(240, 160, 160))
+            else:
+                theme.glass(img, r, r=24, alpha=0.72)
+            theme.text(img, chord_name(key, i), (cx, yy0 + 22), 52 if cur else 40, theme.WHITE if cur else theme.INK, "bold", "c")
             for j in range(4):  # beat dots
                 on = cur and step // 4 == j
-                cv2.circle(img, (cx - 33 + j * 22, yy1 - 14), 6 if on else 4, (255, 255, 255) if on else (110, 110, 110), -1, cv2.LINE_AA)
+                theme.circle(img, (cx - 33 + j * 22, yy1 - 22), 6 if on else 4,
+                             theme.WHITE if on else ((255, 215, 212) if cur else theme.FAINT))
 
 
 ORDER = [Guitar, Drums, Piano, AutoBand]

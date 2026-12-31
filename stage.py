@@ -5,6 +5,8 @@ the mouth opens, the whole body bounces to the beat and the instrument flashes t
 import math
 
 import cv2
+
+import theme
 import numpy as np
 
 AA = cv2.LINE_AA
@@ -15,6 +17,7 @@ PEACH = (190, 214, 252)
 GOLD, WOOD = (70, 190, 235), (45, 90, 150)
 EYE, MOUTH = (60, 40, 70), (60, 50, 170)
 # visual left-to-right order on stage; the drummer sits in the middle
+ROLE_TEXT = {"Guitarist": "Guitar", "Keys": "Piano", "Drummer": "Drums", "Bassist": "Bass", "Soloist": "Lead"}
 STAGE_ORDER = ["Guitarist", "Keys", "Drummer", "Bassist", "Soloist"]
 
 
@@ -153,17 +156,18 @@ class Scene:
         p, z, k = self.tp(pos)
         u = self.sc * k * size
         img = self.img
+        ink = tuple(int(v * 0.72) for v in color)
         def draw():
             x, y = int(p[0]), int(p[1])
             for dx in ((0, int(0.9 * u)) if double else (0,)):
-                cv2.ellipse(img, (x + dx, y), (max(2, int(0.28 * u)), max(2, int(0.2 * u))), -25, 0, 360, (255, 255, 255), -1, AA)
-                cv2.line(img, (x + dx + int(0.26 * u), y - 1), (x + dx + int(0.26 * u), y - int(1.0 * u)), (255, 255, 255), max(1, int(0.07 * u)), AA)
+                cv2.ellipse(img, (x + dx, y), (max(2, int(0.28 * u)), max(2, int(0.2 * u))), -25, 0, 360, ink, -1, AA)
+                cv2.line(img, (x + dx + int(0.26 * u), y - 1), (x + dx + int(0.26 * u), y - int(1.0 * u)), ink, max(1, int(0.07 * u)), AA)
             top = (x + int(0.26 * u), y - int(1.0 * u))
             end = (x + int(0.26 * u) + (int(0.9 * u) if double else 0), y - int(1.0 * u) + (0 if double else 0))
             if double:
-                cv2.line(img, top, end, (255, 255, 255), max(2, int(0.16 * u)), AA)
+                cv2.line(img, top, end, ink, max(2, int(0.16 * u)), AA)
             else:
-                cv2.line(img, top, (top[0] + int(0.35 * u), top[1] + int(0.4 * u)), (255, 255, 255), max(1, int(0.07 * u)), AA)
+                cv2.line(img, top, (top[0] + int(0.35 * u), top[1] + int(0.4 * u)), ink, max(1, int(0.07 * u)), AA)
             cv2.circle(img, (x + int(0.26 * u) - int(0.05 * u), y), 0, color, -1)
         self._add(z + 3.0, draw)
 
@@ -317,7 +321,7 @@ def figure_state(agent, band, now):
 
 
 class Stage:
-    """Draws the whole band in a strip above the play area and reports click targets."""
+    """The band as five glass cards in a strip above the play area; reports click targets."""
 
     def __init__(self, band):
         self.band = band
@@ -325,42 +329,44 @@ class Stage:
 
     def draw(self, img, rect, now):
         x0, y0, x1, y1 = rect
-        w = x1 - x0
-        ov = img.copy()
-        cv2.rectangle(ov, (x0, y0), (x1, y1), (24, 22, 30), -1)
-        cv2.addWeighted(ov, 0.5, img, 0.5, 0, img)
-        slot_w = w / len(self.order)
+        gap, margin = 10, 10
+        n = len(self.order)
+        cw = (x1 - x0 - 2 * margin - gap * (n - 1)) / n
         hits = []
         for i, a in enumerate(self.order):
-            sx0, sx1 = int(x0 + i * slot_w), int(x0 + (i + 1) * slot_w)
-            self._slot(img, (sx0, y0 + 20, sx1, y1), a, now, i, yaw=-((sx0 + sx1) / 2 - (x0 + x1) / 2) / (w / 2) * 0.45)
-            hits.append((sx0, y0, sx1, y1, ("agent", a.name)))
+            cx0 = int(x0 + margin + i * (cw + gap))
+            card = (cx0, y0, int(cx0 + cw), y1)
+            self._card(img, card, a, now, i, yaw=-((i + 0.5) / n - 0.5) * 0.9)
+            hits.append((*card, ("agent", a.name)))
         return hits
 
-    def _slot(self, img, rect, a, now, index, yaw):
+    def _card(self, img, rect, a, now, index, yaw):
         x0, y0, x1, y1 = rect
-        base = img[y0:y1, x0:x1].copy()
-        roi = img[y0:y1, x0:x1]
-        h, w = roi.shape[:2]
+        cw, ch = x1 - x0, y1 - y0
         mood, pulse, beat = figure_state(a, self.band, now)
-        ov = roi.copy()   # spotlight cone + soft floor shadow
-        cone = np.array([(w // 2 - 6, 0), (w // 2 + 6, 0), (w // 2 + int(w * 0.34), h - 8), (w // 2 - int(w * 0.34), h - 8)], np.int32)
-        cv2.fillConvexPoly(ov, cone, shade(a.color, 0.9), AA)
-        cv2.ellipse(ov, (int(w * 0.58), h - 8), (int(w * 0.3), 6), 0, 0, 360, a.color, -1, AA)
-        cv2.addWeighted(ov, 0.2 + 0.2 * pulse, roi, 0.8 - 0.2 * pulse, 0, roi)
-        figure_h = h - 8
-        sc = Scene(roi, int(w * 0.58), h - 9, figure_h / 4.3, yaw)
+        quiet = mood in ("muted", "out")
+        tint = theme.soft(a.color, 0.9 if not quiet else 0.97)
+        theme.glass(img, rect, r=20, alpha=0.85 if not quiet else 0.7, tint=tint)
+        if mood == "on" and pulse > 0.05:  # the card lights up with each note
+            theme.rrect(img, rect, 20, a.color, alpha=0.0, border=a.color, border_alpha=min(1.0, 0.25 + pulse))
+        # figure on the right, drawn over a soft coloured glow
+        fx0, fx1 = x0 + int(cw * 0.40), x1 - 4
+        fy0, fy1 = y0 + 6, y1 - 4
+        roi = img[fy0:fy1, fx0:fx1]
+        h, w = roi.shape[:2]
+        base = roi.copy()
+        sc = Scene(roi, int(w * 0.5), h - 6, (h - 6) / 4.7, yaw)
         draw_buddy(sc, a.name, a.color, now, beat, pulse, a.hits % 2, a.hits, a.last_key, mood, index * 1.7)
         sc.flush()
-        alpha = {"on": 1.0, "idle": 0.9, "muted": 0.5, "out": 0.3}[mood]
-        if mood in ("muted", "out"):
-            roi[:] = cv2.cvtColor(cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
-        if alpha < 1.0:
-            cv2.addWeighted(roi, alpha, base, 1 - alpha, 0, roi)
-        label = {"out": "YOU PLAY THIS", "muted": "zZz  (click)", "idle": "ready", "on": a.note}[mood]
-        txt = label if len(label) <= 17 else label[:16] + "."
-        pill = roi.copy()
-        cv2.rectangle(pill, (3, h - 33), (112, h - 3), (15, 15, 18), -1)
-        cv2.addWeighted(pill, 0.55, roi, 0.45, 0, roi)
-        cv2.putText(roi, a.name.upper(), (7, h - 7), cv2.FONT_HERSHEY_SIMPLEX, 0.45, a.color, 1, AA)
-        cv2.putText(roi, txt, (7, h - 21), cv2.FONT_HERSHEY_SIMPLEX, 0.36, (235, 235, 235), 1, AA)
+        if quiet:
+            gray = cv2.cvtColor(cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+            roi[:] = cv2.addWeighted(roi, 0.35, gray, 0.65, 0)
+            cv2.addWeighted(roi, 0.55, base, 0.45, 0, roi)
+        # text column
+        tx = x0 + 16
+        theme.text(img, a.name, (tx, y0 + 14), 17, theme.INK if not quiet else theme.MUTED, "bold")
+        theme.text(img, ROLE_TEXT.get(a.name, ""), (tx, y0 + 38), 12, theme.MUTED, "medium")
+        status = {"out": "You play this", "muted": "Muted, click", "idle": "Ready", "on": a.note or "Playing"}[mood]
+        col = {"out": theme.MUTED, "muted": theme.MUTED, "idle": theme.MUTED, "on": theme.mix(a.color, theme.INK, 0.45)}[mood]
+        theme.text(img, status, (tx, y1 - 46), 12, col, "semi", maxw=int(cw * 0.37))
+        theme.meter(img, (tx, y1 - 24, tx + int(cw * 0.26), y1 - 18), pulse if mood == "on" else 0.0, a.color)
