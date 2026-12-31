@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="AI Virtual Orchestra" width="100%">
+<img src="docs/banner.svg" alt="Virtual AI Band" width="100%">
 
 <br>
 
-[![Live site](https://img.shields.io/badge/live%20site-ai--virtual--orchestra.vercel.app-6d7cff?style=for-the-badge&labelColor=0b0d14)](https://ai-virtual-orchestra.vercel.app)
+[![Live site](https://img.shields.io/badge/live%20site-virtualaiband.vercel.app-6d7cff?style=for-the-badge&labelColor=0b0d14)](https://virtualaiband.vercel.app)
 ![Python](https://img.shields.io/badge/python-3.12-4f7be8?style=for-the-badge&labelColor=0b0d14)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-hands%20%2B%20face-9b6fe0?style=for-the-badge&labelColor=0b0d14)
 ![NumPy](https://img.shields.io/badge/audio%20%26%203D-pure%20NumPy-c9973f?style=for-the-badge&labelColor=0b0d14)
@@ -63,8 +63,8 @@ Five buddies drawn by a small **software 3D engine** written for this project (N
 ## <img src="docs/icons/cam.svg" width="28" align="top"> Quick start
 
 ```bash
-git clone https://github.com/DG3-here/ai-virtual-orchestra.git
-cd ai-virtual-orchestra
+git clone https://github.com/DG3-here/VirtualAIBand.git
+cd VirtualAIBand
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python main.py
