@@ -36,7 +36,7 @@ Play guitar, drums and piano in mid-air, or let a band of five AI buddies play f
 ## <img src="docs/icons/wave.svg" width="28" align="top"> How it works
 
 <div align="center">
-<img src="docs/workflow.svg" alt="Workflow: webcam to MediaPipe to smoothing to play logic to audio engine to speakers, with the band feeding the audio engine" width="100%">
+<img src="docs/workflow_light.svg" alt="Workflow: webcam to MediaPipe to smoothing to play logic to audio engine to speakers, with the band feeding the audio engine" width="100%">
 </div>
 
 <br>
@@ -63,7 +63,7 @@ Five buddies drawn by a small **software 3D engine** written for this project (N
 ## <img src="docs/icons/cam.svg" width="28" align="top"> Quick start
 
 <div align="center">
-<img src="docs/terminal.svg" alt="Quick start commands in a terminal window" width="100%">
+<img src="docs/terminal_light.svg" alt="Quick start commands in a terminal window" width="100%">
 </div>
 
 <details>
