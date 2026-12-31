@@ -62,6 +62,13 @@ Five buddies drawn by a small **software 3D engine** written for this project (N
 
 ## <img src="docs/icons/cam.svg" width="28" align="top"> Quick start
 
+<div align="center">
+<img src="docs/terminal.svg" alt="Quick start commands in a terminal window" width="100%">
+</div>
+
+<details>
+<summary><b>Copy the commands</b></summary>
+
 ```bash
 git clone https://github.com/DG3-here/Virtual-AI-Band.git
 cd Virtual-AI-Band
@@ -69,6 +76,8 @@ python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python main.py
 ```
+
+</details>
 
 Needs a webcam and speakers. The hand and face models download on first run.
 
