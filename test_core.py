@@ -444,7 +444,7 @@ def test_ui_click_targets_and_stage():
     ys = (ui.stage_rect[1] + ui.stage_rect[3]) // 2
     assert ui.hit(130, ys) == ("agent", STAGE_ORDER[0]) and ui.hit(640, ys) == ("agent", "Drummer")
     assert ui.hit(640, 500) is None                                              # play area is not clickable
-    assert play_top(720) == ui.stage_rect[3] + 8 + 34 + 10 and ctx.area[1] < 300
+    assert play_top(720) == ui.stage_rect[3] + 6 + 28 + 8 and ctx.area[1] < 300
     # every mood renders, and a sitting-out / muted player is visibly different from an active one
     band.enabled = True
     x0, ry0, x1, ry1 = ui.stage_rect

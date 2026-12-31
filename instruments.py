@@ -238,13 +238,11 @@ class Drums(Instrument):
         for i, (n, c, col) in enumerate(self.pads):
             f = max(0.0, 1 - (now - self.flash.get(i, -9)) / 0.25)
             ctr, r = (c.cx, c.cy), c.r
-            theme.circle(img, (ctr[0], ctr[1] + 6), r, (60, 50, 45), alpha=0.10)                 # soft shadow
-            theme.circle(img, ctr, r, theme.soft(col, 0.82), alpha=0.58 + 0.3 * f)
-            theme.circle(img, ctr, r - 7, theme.soft(col, 0.9), alpha=0.35, ring=None)
-            theme.circle(img, ctr, r * (1 + 0.06 * f), col, alpha=0.0, ring=theme.mix(col, theme.INK, 0.12), ring_w=4 if f < 0.3 else 6)
+            theme.circle(img, ctr, r, theme.tinted(col, 0.6), alpha=0.55 + 0.3 * f)
+            theme.circle(img, ctr, r * (1 + 0.06 * f), col, alpha=0.0, ring=col, ring_w=4 if f < 0.3 else 6)
             if f > 0:
                 theme.circle(img, ctr, r, col, alpha=0.55 * f)
-            theme.text(img, n.upper(), (c.cx, c.cy - 11), 17, theme.mix(col, theme.INK, 0.65), "bold", "c")
+            theme.text(img, n.upper(), (c.cx, c.cy - 11), 17, theme.mix(col, theme.WHITE, 0.8), "bold", "c")
 
 
 # ---- piano -------------------------------------------------------------------------------------
@@ -299,20 +297,20 @@ class Piano(Instrument):
         x0, x1, top, bot = self.geom
         hover = {z for z in self.tracker.inside.values() if z is not None}
         isblack = lambda m: m % 12 in (1, 3, 6, 8, 10)
-        theme.glass(img, (int(x0) + 4, int(top) - 18, int(x1) - 4, int(bot) + 8), r=18, alpha=0.8)
+        theme.glass(img, (int(x0) + 4, int(top) - 14, int(x1) - 4, int(bot) + 8), r=16, alpha=0.62)
         for i, (m, r) in enumerate(self.keys):
             if isblack(m):
                 continue
             held, near = i in self.held, i in hover
-            col = theme.mix(theme.ACCENT, theme.WHITE, 0.62) if held else (252, 240, 236) if near else theme.WHITE
-            theme.rrect(img, (r.x0 + 1, r.y0, r.x1 - 1, r.y1), 7, col, alpha=0.95, border=theme.LINE)
+            col = theme.mix(theme.ACCENT, theme.WHITE, 0.55) if held else (246, 232, 228) if near else theme.WHITE
+            theme.rrect(img, (r.x0 + 1, r.y0, r.x1 - 1, r.y1), 7, col, alpha=0.95, border=(205, 198, 192))
             letter = self.NOTE_LETTERS[m % 12] + (str(m // 12 - 1) if m % 12 == 0 else "")
-            theme.text(img, letter, ((r.x0 + r.x1) / 2, r.y1 - 30), 15, theme.ACCENT if held else theme.MUTED, "semi", "c")
+            theme.text(img, letter, ((r.x0 + r.x1) / 2, r.y1 - 30), 15, theme.ACCENT if held else (120, 110, 104), "semi", "c")
         for i, (m, r) in enumerate(self.keys):
             if not isblack(m):
                 continue
-            col = theme.ACCENT if i in self.held else (96, 86, 82) if i in hover else (62, 54, 50)
-            theme.rrect(img, (r.x0, r.y0, r.x1, r.y1), 6, col, alpha=0.96)
+            col = theme.ACCENT if i in self.held else (84, 76, 72) if i in hover else (34, 29, 27)
+            theme.rrect(img, (r.x0, r.y0, r.x1, r.y1), 6, col, alpha=1.0)
 
 
 # ---- AI plays all ------------------------------------------------------------------------------
@@ -330,27 +328,26 @@ class AutoBand(Instrument):
         x0, y0, x1, y1 = self.ctx.area
         key = band.cond.eff_key
         bar, step = band.position
-        n, gap = 4, 14
+        n, gap = 4, 12
         w = (x1 - x0 - 2 * 14 - gap * (n - 1)) / n
-        yy0, yy1 = int(y1 - 150), int(y1 - 26)
+        yy0, yy1 = int(y1 - 86), int(y1 - 12)
         sec = band.cond.section
         if sec:
-            theme.glass(img, (int(x0) + 14, yy0 - 46, int(x0) + 14 + 190, yy0 - 12), r=17, alpha=0.8)
-            theme.text(img, "Section", (int(x0) + 30, yy0 - 38), 12, theme.MUTED, "medium")
-            theme.text(img, sec.capitalize(), (int(x0) + 90, yy0 - 40), 16, theme.INK, "bold")
+            theme.glass(img, (int(x0) + 14, yy0 - 36, int(x0) + 14 + 170, yy0 - 8), r=14, alpha=0.55)
+            theme.text(img, "Section", (int(x0) + 28, yy0 - 29), 11, theme.MUTED, "medium")
+            theme.text(img, sec.capitalize(), (int(x0) + 84, yy0 - 31), 14, theme.INK, "bold")
         for i in range(n):
             cur = i == bar % n
             r = (int(x0 + 14 + i * (w + gap)), yy0, int(x0 + 14 + i * (w + gap) + w), yy1)
             cx = (r[0] + r[2]) // 2
             if cur:
-                theme.rrect(img, (r[0], r[1] + 4, r[2], r[3] + 4), 24, (60, 40, 40), 0.16)
-                theme.rrect(img, r, 24, theme.ACCENT, border=(240, 160, 160))
+                theme.rrect(img, r, 20, theme.ACCENT, alpha=0.92, border=(255, 190, 180))
             else:
-                theme.glass(img, r, r=24, alpha=0.72)
-            theme.text(img, chord_name(key, i), (cx, yy0 + 22), 52 if cur else 40, theme.WHITE if cur else theme.INK, "bold", "c")
+                theme.glass(img, r, r=20, alpha=0.5)
+            theme.text(img, chord_name(key, i), (cx, yy0 + 8), 34 if cur else 28, theme.WHITE if cur else theme.INK, "bold", "c")
             for j in range(4):  # beat dots
                 on = cur and step // 4 == j
-                theme.circle(img, (cx - 33 + j * 22, yy1 - 22), 6 if on else 4,
+                theme.circle(img, (cx - 21 + j * 14, yy1 - 14), 4 if on else 3,
                              theme.WHITE if on else ((255, 215, 212) if cur else theme.FAINT))
 
 

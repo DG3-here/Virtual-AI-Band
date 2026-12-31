@@ -16,16 +16,16 @@ except ImportError:  # the app still runs, just with OpenCV's built-in font
     Image = None
 
 # ---- palette (BGR) -----------------------------------------------------------------------------
-INK = (40, 34, 32)          # main text
-MUTED = (122, 112, 104)     # secondary text
-FAINT = (170, 160, 152)
+INK = (252, 249, 247)       # main text (light, on smoked glass)
+MUTED = (208, 200, 194)     # secondary text
+FAINT = (160, 152, 146)
 WHITE = (255, 255, 255)
-GLASS = (252, 250, 248)     # panel tint
-ACCENT = (214, 91, 91)      # indigo
+GLASS = (44, 38, 34)        # smoked glass tint
+ACCENT = (232, 112, 98)     # indigo
 ACCENT_SOFT = (252, 236, 234)
-GOOD = (122, 150, 31)       # teal
+GOOD = (170, 210, 80)       # teal
 WARN = (60, 160, 235)       # amber
-LINE = (222, 214, 208)      # hairlines
+LINE = (104, 96, 90)        # hairlines / meter tracks
 
 FONT_FILES = [  # (path, regular, medium, semibold, bold) collection indices
     ("/System/Library/Fonts/Avenir Next.ttc", 7, 5, 2, 0),
@@ -56,8 +56,13 @@ def mix(c, d, t):
 
 
 def soft(c, t=0.82):
-    """A pale tint of colour c, for backgrounds."""
+    """A pale tint of colour c."""
     return mix(c, WHITE, t)
+
+
+def tinted(c, t=0.8):
+    """A smoked-glass tint with a hint of colour c (t = how much of the dark base)."""
+    return mix(c, GLASS, t)
 
 
 # ---- text --------------------------------------------------------------------------------------
@@ -204,7 +209,7 @@ def begin_frame(img):
     _B.blur = cv2.resize(small, (w, h), interpolation=cv2.INTER_LINEAR)
 
 
-def glass(img, rect, r=16, alpha=0.78, tint=GLASS, border=WHITE, shadow=False):
+def glass(img, rect, r=16, alpha=0.68, tint=GLASS, border=(150, 140, 134), shadow=False):
     x0, y0, x1, y1 = (int(v) for v in rect)
     c = _clip(img, x0, y0, x1, y1)
     if c is None:
@@ -245,6 +250,6 @@ def keycap(img, label, x, y, size=13):
     """A small rounded key chip, returns its right edge."""
     tw = text_size(label, size, "semi")[0]
     w = tw + 16
-    rrect(img, (x, y, x + w, y + size + 10), 6, (245, 242, 240), border=LINE)
+    rrect(img, (x, y, x + w, y + size + 10), 6, (70, 62, 58), border=LINE)
     text(img, label, (x + w // 2, y + 4), size, INK, "semi", "c")
     return x + w

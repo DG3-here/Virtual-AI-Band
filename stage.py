@@ -177,14 +177,14 @@ class Scene:
         nz = max(0.62, abs(float((self.R @ np.array([0, 0, 1.0]))[2])))
         unit = self.sc * k
         pt = lambda x, y, zz: self.tp(np.asarray(head_c, float) + np.array([x, y, zz]) * r)[0]
-        eyes = [pt(-0.43, -0.02, 0.9), pt(0.43, -0.02, 0.9)]
-        mouth, cheeks = pt(0, -0.45, 0.9), [pt(-0.72, -0.3, 0.65), pt(0.72, -0.3, 0.65)]
+        eyes = [pt(-0.45, -0.04, 0.9), pt(0.45, -0.04, 0.9)]
+        mouth, cheeks = pt(0, -0.5, 0.9), [pt(-0.74, -0.32, 0.65), pt(0.74, -0.32, 0.65)]
         img = self.img
         def draw():
             for c in cheeks:
                 cv2.circle(img, (int(c[0]), int(c[1])), max(2, int(0.19 * r * unit)), (178, 160, 250), -1, AA)
                 cv2.circle(img, (int(c[0]), int(c[1])), max(1, int(0.12 * r * unit)), (196, 188, 255), -1, AA)
-            rx, ry = 0.25 * r * unit * nz, 0.33 * r * unit
+            rx, ry = 0.28 * r * unit * nz, 0.37 * r * unit
             for e in eyes:
                 c = (int(e[0]), int(e[1]))
                 if blink or mood in ("muted",):
@@ -276,33 +276,34 @@ def draw_buddy(sc, role, accent, t, beat, pulse, alt, hits, last_key, mood, phas
     for s in (-1, 1):
         sc.capsule((s * 0.3, 0.85, 0), (s * 0.32, 0.3, 0.04), 0.2, shade(accent, 0.55))
         sc.sphere((s * 0.32, 0.22, 0.2), 0.3, DARK, spec=False)
-    sc.capsule((0, 0.95 + bounce, 0), (0, 1.5 + bounce, 0), 0.6, accent)
+    sc.capsule((0, 0.95 + bounce, 0), (0, 1.5 + bounce, 0), 0.55, accent)
     sc.sphere((0, 1.2 + bounce, 0.5), 0.2, shade(accent, 1.35), bias=0.1, spec=False)             # tummy patch
-    hc = _pos((sway, 2.55 + bounce - nod, 0))                                                     # head centre
-    sc.sphere(hc, 0.98, PEACH)
-    sc.face(hc, 0.98, accent, blink, pulse, mood)
+    K = 1.2                                                                                       # big chibi head
+    hc = _pos((sway, 2.5 + 0.2 + bounce - nod, 0))                                                # head centre
+    sc.sphere(hc, 0.98 * K, PEACH)
+    sc.face(hc, 0.98 * K, accent, blink, pulse, mood)
     if mood == "on" and pulse > 0.05:                                                              # floating notes
         rise = 1.0 - pulse
-        sc.music_note(hc + _pos((1.25 + 0.2 * math.sin(hits), 0.4 + 1.1 * rise, 0.3)), 0.5 * (0.6 + 0.4 * pulse), accent, double=hits % 3 == 0)
+        sc.music_note(hc + _pos((1.4 * K + 0.2 * math.sin(hits), 0.4 + 1.1 * rise, 0.3)), 0.5 * (0.6 + 0.4 * pulse), accent, double=hits % 3 == 0)
     for s in (-1, 1):                                                                              # ear cups
-        sc.sphere(hc + _pos((s * 1.0, 0.0, 0.0)), 0.3, accent, bias=-0.2)
+        sc.sphere(hc + _pos((s * 1.0 * K, 0.0, 0.0)), 0.3 * K, accent, bias=-0.2)
     if role == "Drummer":                                                                          # headband
-        pts = [hc + _pos((1.0 * math.sin(a), 0.4, 1.0 * math.cos(a))) for a in np.linspace(-1.15, 1.15, 7)]
+        pts = [hc + _pos((1.0 * K * math.sin(a), 0.4 * K, 1.0 * K * math.cos(a))) for a in np.linspace(-1.15, 1.15, 7)]
         for p, q in zip(pts[:-1], pts[1:]):
-            sc.capsule(p, q, 0.07, accent, bias=0.55)
+            sc.capsule(p, q, 0.08, accent, bias=0.55)
     elif role == "Guitarist":                                                                      # spiky rocker hair
         for dx, dy, rr in ((-0.4, 0.95, 0.24), (0.0, 1.08, 0.28), (0.4, 0.95, 0.24)):
-            sc.sphere(hc + _pos((dx, dy, 0.05)), rr, (40, 100, 235), bias=-0.1)
+            sc.sphere(hc + _pos((dx * K, dy * K, 0.05)), rr * K, (40, 100, 235), bias=-0.1)
     elif role == "Bassist":                                                                        # beanie with pom-pom
-        sc.sphere(hc + _pos((0, 0.9, 0.0)), 0.62, shade(accent, 0.8), bias=0.6, spec=False)
-        sc.sphere(hc + _pos((0, 1.36, 0.0)), 0.17, (255, 255, 255), bias=0.6)
+        sc.sphere(hc + _pos((0, 0.9 * K, 0.0)), 0.62 * K, shade(accent, 0.8), bias=0.6, spec=False)
+        sc.sphere(hc + _pos((0, 1.36 * K, 0.0)), 0.17 * K, (255, 255, 255), bias=0.6)
     elif role == "Keys":                                                                           # bow
         for dx in (-0.3, 0.3):
-            sc.sphere(hc + _pos((dx, 1.0, 0.15)), 0.24, (190, 140, 255), bias=0.05)
-        sc.sphere(hc + _pos((0, 1.0, 0.2)), 0.14, (130, 90, 230), bias=0.08)
+            sc.sphere(hc + _pos((dx * K, 1.0 * K, 0.15)), 0.24 * K, (190, 140, 255), bias=0.05)
+        sc.sphere(hc + _pos((0, 1.0 * K, 0.2)), 0.14 * K, (130, 90, 230), bias=0.08)
     else:                                                                                          # Soloist: little crown
         for dx, dy in ((-0.42, 0.92), (0.0, 1.06), (0.42, 0.92)):
-            sc.sphere(hc + _pos((dx, dy, 0.05)), 0.17, GOLD)
+            sc.sphere(hc + _pos((dx * K, dy * K, 0.05)), 0.17 * K, GOLD)
     for s in (L, R):
         elbow, hand = two_bone(shoulder[s], target[s], 0.7, 0.7, (0.4 * (-1 if s == L else 1), -1.0, -0.2))
         sc.capsule(shoulder[s], elbow, 0.18, accent, bias=0.2)
@@ -345,28 +346,25 @@ class Stage:
         cw, ch = x1 - x0, y1 - y0
         mood, pulse, beat = figure_state(a, self.band, now)
         quiet = mood in ("muted", "out")
-        tint = theme.soft(a.color, 0.9 if not quiet else 0.97)
-        theme.glass(img, rect, r=20, alpha=0.85 if not quiet else 0.7, tint=tint)
+        theme.glass(img, rect, r=18, alpha=0.62 if not quiet else 0.72, tint=theme.tinted(a.color, 0.84 if not quiet else 0.95))
         if mood == "on" and pulse > 0.05:  # the card lights up with each note
-            theme.rrect(img, rect, 20, a.color, alpha=0.0, border=a.color, border_alpha=min(1.0, 0.25 + pulse))
-        # figure on the right, drawn over a soft coloured glow
-        fx0, fx1 = x0 + int(cw * 0.40), x1 - 4
-        fy0, fy1 = y0 + 6, y1 - 4
+            theme.rrect(img, rect, 18, a.color, alpha=0.0, border=a.color, border_alpha=min(1.0, 0.3 + pulse))
+        fx0, fx1 = x0 + int(cw * 0.38), x1 - 2
+        fy0, fy1 = y0 + 2, y1 - 3
         roi = img[fy0:fy1, fx0:fx1]
         h, w = roi.shape[:2]
         base = roi.copy()
-        sc = Scene(roi, int(w * 0.5), h - 6, (h - 6) / 4.7, yaw)
+        sc = Scene(roi, int(w * 0.5), h - 4, (h - 4) / 5.0, yaw)
         draw_buddy(sc, a.name, a.color, now, beat, pulse, a.hits % 2, a.hits, a.last_key, mood, index * 1.7)
         sc.flush()
         if quiet:
             gray = cv2.cvtColor(cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
             roi[:] = cv2.addWeighted(roi, 0.35, gray, 0.65, 0)
             cv2.addWeighted(roi, 0.55, base, 0.45, 0, roi)
-        # text column
-        tx = x0 + 16
-        theme.text(img, a.name, (tx, y0 + 14), 17, theme.INK if not quiet else theme.MUTED, "bold")
-        theme.text(img, ROLE_TEXT.get(a.name, ""), (tx, y0 + 38), 12, theme.MUTED, "medium")
+        tx = x0 + 14
+        theme.text(img, a.name, (tx, y0 + 9), 16, theme.INK if not quiet else theme.MUTED, "bold")
+        theme.text(img, ROLE_TEXT.get(a.name, ""), (tx, y0 + 31), 11, theme.MUTED, "medium")
         status = {"out": "You play this", "muted": "Muted, click", "idle": "Ready", "on": a.note or "Playing"}[mood]
-        col = {"out": theme.MUTED, "muted": theme.MUTED, "idle": theme.MUTED, "on": theme.mix(a.color, theme.INK, 0.45)}[mood]
-        theme.text(img, status, (tx, y1 - 46), 12, col, "semi", maxw=int(cw * 0.37))
-        theme.meter(img, (tx, y1 - 24, tx + int(cw * 0.26), y1 - 18), pulse if mood == "on" else 0.0, a.color)
+        col = {"out": theme.MUTED, "muted": theme.MUTED, "idle": theme.MUTED, "on": theme.mix(a.color, theme.WHITE, 0.55)}[mood]
+        theme.text(img, status, (tx, y1 - 35), 12, col, "semi", maxw=int(cw * 0.36))
+        theme.meter(img, (tx, y1 - 17, tx + int(cw * 0.24), y1 - 12), pulse if mood == "on" else 0.0, a.color)
