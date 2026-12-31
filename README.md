@@ -63,11 +63,25 @@ Five buddies drawn by a small **software 3D engine** written for this project (N
 ## <img src="docs/icons/cam.svg" width="28" align="top"> Quick start
 
 <div align="center">
-<img src="docs/terminal_light.svg" alt="Quick start commands in a terminal window" width="100%">
+<img src="docs/terminal_oneline.svg" alt="One line to install and start the app" width="100%">
 </div>
 
+Copy one line, paste it into your terminal, press Enter. It gets the code, sets up Python 3.12, installs the libraries and starts the app. Run the same line again any time to update and play.
+
+**macOS and Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DG3-here/Virtual-AI-Band/main/install.sh | bash
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/DG3-here/Virtual-AI-Band/main/install.ps1 | iex
+```
+
 <details>
-<summary><b>Copy the commands</b></summary>
+<summary><b>Prefer to do it by hand?</b></summary>
 
 ```bash
 git clone https://github.com/DG3-here/Virtual-AI-Band.git

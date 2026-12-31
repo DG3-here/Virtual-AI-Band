@@ -91,6 +91,20 @@ pre{background:#090d1f;border:1px solid var(--line);border-radius:14px;padding:2
 pre i{color:#6b7694;font-style:normal}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tags span{font-size:13px;padding:6px 13px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+/* one-command block */
+.cmd{max-width:860px;margin:34px auto 0;text-align:left;background:#1e2229;border:1px solid #3a414d;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);cursor:pointer;transition:.2s}
+.cmd:hover{border-color:#6b78ff;transform:translateY(-2px)}
+.cmd .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#272c35;border-bottom:1px solid #3a414d}
+.cmd .dot{width:11px;height:11px;border-radius:50%}
+.cmd .os{margin-left:14px;display:flex;gap:6px}
+.cmd .os button{background:none;border:0;color:#9aa4b5;font:600 13px inherit;font-family:inherit;padding:5px 12px;border-radius:99px;cursor:pointer}
+.cmd .os button.on{background:#3a414d;color:#fff}
+.cmd .hint{margin-left:auto;font-size:13px;font-weight:600;color:#a9b4ff;transition:.2s}
+.cmd .line{display:flex;gap:12px;align-items:flex-start;padding:22px 20px;font:15.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6edf3;word-break:break-all}
+.cmd .p{color:#5fb7a8;user-select:none}
+.cmd .steps{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 18px;font-size:13.5px;color:#9aa4b5}
+.cmd .steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#3a414d;color:#fff;font-size:12px;margin-right:6px}
+.cmd.done{border-color:#5fb7a8}.cmd.done .hint{color:#7be0c8}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px;text-align:center}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s}
 .reveal.in{opacity:1;transform:none}
@@ -108,9 +122,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
   <h1>Play instruments in <span>mid-air</span>.<br>Jam with an AI band.</h1>
   <p class="lead">Your webcam tracks every finger of both hands and your face. Pick guitar, drums or piano, or hand everything to five cute AI buddies, and make music with nothing but your hands.</p>
   <div class="cta">
-    <a class="btn p" href="#run">Run it on your Mac / PC</a>
+    <a class="btn p" href="#run">How to run it</a>
     <a class="btn" href="#try">Try the sounds in your browser</a>
   </div>
+  <div id="cmdHero"></div>
   <div class="shot reveal"><img src="img/piano.jpg" alt="The app: instrument tabs, five 3D buddies on a stage, a piano keyboard over the camera image"></div>
   <p class="cap">Rendered UI preview (no camera feed shown). The live app draws this over your webcam image.</p>
 </div></header>
@@ -169,19 +184,37 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 </div></section>
 
 <section id="run"><div class="wrap">
-  <h2>Run it</h2><p class="sub">It needs a webcam and speakers, so it runs locally (this site is the showcase).</p>
-<pre><i># python 3.12 recommended (MediaPipe wheels)</i>
-git clone https://github.com/DG3-here/Virtual-AI-Band.git
-cd Virtual-AI-Band
-python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python main.py</pre>
-  <p class="note">Keys: <b>1 to 4</b> instruments · <b>B</b> band on/off · <b>K</b> change key · <b>= / -</b> tempo · <b>H</b> help · <b>Q</b> quit</p>
+  <h2>Run it in one step</h2><p class="sub">Click the box, paste it into your terminal and press Enter. It installs everything it needs, then starts the app. Run the same line again any time to update and play.</p>
+  <div id="cmdRun"></div>
+  <p class="note" style="text-align:center">Needs a webcam and speakers. Allow camera access when asked. Keys: <b>1 to 4</b> instruments, <b>B</b> band on or off, <b>K</b> change key, <b>H</b> help, <b>Q</b> quit.</p>
 </div></section>
 
 <footer><div class="wrap">Built with computer vision and a lot of tiny sine waves. · <a href="https://github.com/DG3-here/Virtual-AI-Band" target="_blank" rel="noopener">Source on GitHub</a></div></footer>
 
 <script>
+// ---------- one-command, click to copy
+const CMDS={mac:{label:'macOS / Linux',app:'Terminal',cmd:'curl -fsSL https://raw.githubusercontent.com/DG3-here/Virtual-AI-Band/main/install.sh | bash'},
+ win:{label:'Windows',app:'PowerShell',cmd:'irm https://raw.githubusercontent.com/DG3-here/Virtual-AI-Band/main/install.ps1 | iex'}};
+let OS=/Win/i.test(navigator.platform||navigator.userAgent)?'win':'mac';
+const boxes=[];
+function copyText(t){return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+function makeCmd(host){
+ const el=document.createElement('div');el.className='cmd';el.tabIndex=0;el.setAttribute('role','button');
+ el.innerHTML=`<div class="bar"><i class="dot" style="background:#e07a7f"></i><i class="dot" style="background:#e0b872"></i><i class="dot" style="background:#5fb7a8"></i>
+ <span class="os"><button data-os="mac">macOS / Linux</button><button data-os="win">Windows</button></span><span class="hint">Click to copy</span></div>
+ <div class="line"><span class="p">$</span><code></code></div>
+ <div class="steps"><span><b>1</b>Click to copy</span><span><b>2</b>Open <i class="app"></i> and paste</span><span><b>3</b>Press Enter</span></div>`;
+ host.appendChild(el);boxes.push(el);
+ el.querySelectorAll('.os button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();OS=b.dataset.os;render()}));
+ const go=()=>{const t=CMDS[OS].cmd;(copyText(t).catch(()=>fallbackCopy(t)));el.classList.add('done');el.querySelector('.hint').textContent='Copied. Now paste it and press Enter';
+  setTimeout(()=>{el.classList.remove('done');el.querySelector('.hint').textContent='Click to copy'},3500)};
+ el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+}
+function render(){boxes.forEach(el=>{el.querySelector('code').textContent=CMDS[OS].cmd;el.querySelector('.app').textContent=CMDS[OS].app;
+ el.querySelectorAll('.os button').forEach(b=>b.classList.toggle('on',b.dataset.os===OS))})}
+makeCmd(document.getElementById('cmdHero'));makeCmd(document.getElementById('cmdRun'));render();
+
 // ---------- reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
