@@ -1,5 +1,7 @@
 # 🎼 AI Virtual Orchestra — play virtual instruments with your hands, jam with a band of 5 AI agents
 
+**🌐 Showcase site: https://ai-virtual-orchestra.vercel.app**  ·  the site lives in [`site/`](site/) (static, deployed with `vercel.json`).
+
 A real-time computer-vision instrument. Your webcam tracks **every finger of both hands** and **your face**. Pick an instrument — **guitar, drums or piano** — see it drawn on top of the camera image and play it in mid-air — or choose **AI plays all** and just watch. Switch on the **AI Band** and **five cute 3D buddies appear on a compact stage above you** (drummer, bassist, keys, guitarist, soloist): they **listen to you, work out your key and energy, and play along on their own instruments**. Open your mouth for vibrato; train your own hand-pose model to change playing technique.
 
 No special hardware, no audio samples — every sound is synthesized live — and everything runs on-device on the CPU.
