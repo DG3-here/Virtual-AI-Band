@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Virtual Orchestra — play instruments in mid-air with computer vision</title>
+<title>AI Virtual Orchestra, play instruments in mid-air with computer vision</title>
 <meta name="description" content="A real-time computer-vision instrument: your webcam tracks both hands and your face, you play guitar, drums and piano in mid-air, and five AI band buddies jam along.">
 <meta property="og:title" content="AI Virtual Orchestra">
-<meta property="og:description" content="Play guitar, drums and piano in mid-air with your hands — and jam with a band of five AI buddies.">
+<meta property="og:description" content="Play guitar, drums and piano in mid-air with your hands, and jam with a band of five AI buddies.">
 <meta property="og:image" content="img/piano.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎼</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
 <style>
 :root{--bg:#0b0d14;--panel:#141826;--panel2:#1b2133;--line:#262d44;--text:#eef1f8;--mute:#9aa4bf;--green:#5be37d;--red:#ff5a5f;--blue:#4aa8ff;--amber:#ffc24a;--pink:#ff7ad9;--r:18px}
 *{box-sizing:border-box;margin:0}
@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 </head>
 <body>
 <nav><div class="wrap">
-  <b>🎼 AI Virtual Orchestra</b><span class="sp"></span>
+  <b>AI Virtual Orchestra</b><span class="sp"></span>
   <a class="l" href="#instruments">Instruments</a><a class="l" href="#band">The band</a><a class="l" href="#try">Try it</a><a class="l" href="#how">How it works</a>
   <a class="btn p" href="https://github.com/DG3-here/ai-virtual-orchestra" target="_blank" rel="noopener">GitHub ↗</a>
 </div></nav>
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 <header class="hero"><div class="wrap" style="position:relative">
   <span class="pill">Computer vision · MediaPipe · real-time audio · pure NumPy</span>
   <h1>Play instruments in <span>mid-air</span>.<br>Jam with an AI band.</h1>
-  <p class="lead">Your webcam tracks every finger of both hands and your face. Pick guitar, drums or piano — or hand everything to five cute AI buddies — and make music with nothing but your hands.</p>
+  <p class="lead">Your webcam tracks every finger of both hands and your face. Pick guitar, drums or piano, or hand everything to five cute AI buddies, and make music with nothing but your hands.</p>
   <div class="cta">
     <a class="btn p" href="#run">Run it on your Mac / PC</a>
     <a class="btn" href="#try">Try the sounds in your browser</a>
@@ -118,17 +118,17 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 <section><div class="wrap">
   <h2>What it does</h2><p class="sub">A desktop computer-vision app written in Python, built end to end: tracking, gesture logic, synthesis, a music-theory brain and a software 3D renderer.</p>
   <div class="grid">
-    <div class="card reveal"><div class="i">🖐️</div><h3>Two-hand tracking</h3><p>21 landmarks per hand, One-Euro smoothing, hand identity matching and dropout hold keep notes from being missed.</p></div>
-    <div class="card reveal"><div class="i">🥁</div><h3>Overshoot-proof drums</h3><p>The whole fingertip <em>path</em> is swept against each pad, so a fast strike that flies past the pad still lands.</p></div>
-    <div class="card reveal"><div class="i">🎹</div><h3>A real, playable piano</h3><p>25 keys across the screen. Hold to sustain, lift to release, chords with several fingers.</p></div>
-    <div class="card reveal"><div class="i">😮</div><h3>Face-controlled vibrato</h3><p>Open your mouth wider for deeper vibrato — measured from face landmarks and smoothed into the audio engine.</p></div>
-    <div class="card reveal"><div class="i">🧠</div><h3>Your own gesture model</h3><p>Train a small neural net on your hand poses (fist = mute, peace = chord…). Inference runs in pure NumPy in 0.02 ms.</p></div>
-    <div class="card reveal"><div class="i">🎶</div><h3>A band that listens</h3><p>Detects your key and energy and plays along. Or press “AI plays all” and the band performs a full arrangement alone.</p></div>
+    <div class="card reveal"><div class="i"><img src="icons/hand.svg" width="34" height="34" alt=""></div><h3>Two-hand tracking</h3><p>21 landmarks per hand, One-Euro smoothing, hand identity matching and dropout hold keep notes from being missed.</p></div>
+    <div class="card reveal"><div class="i"><img src="icons/drum.svg" width="34" height="34" alt=""></div><h3>Overshoot-proof drums</h3><p>The whole fingertip <em>path</em> is swept against each pad, so a fast strike that flies past the pad still lands.</p></div>
+    <div class="card reveal"><div class="i"><img src="icons/piano.svg" width="34" height="34" alt=""></div><h3>A real, playable piano</h3><p>25 keys across the screen. Hold to sustain, lift to release, chords with several fingers.</p></div>
+    <div class="card reveal"><div class="i"><img src="icons/face.svg" width="34" height="34" alt=""></div><h3>Face-controlled vibrato</h3><p>Open your mouth wider for deeper vibrato, measured from face landmarks and smoothed into the audio engine.</p></div>
+    <div class="card reveal"><div class="i"><img src="icons/brain.svg" width="34" height="34" alt=""></div><h3>Your own gesture model</h3><p>Train a small neural net on your hand poses (fist = mute, peace = chord…). Inference runs in pure NumPy in 0.02 ms.</p></div>
+    <div class="card reveal"><div class="i"><img src="icons/band.svg" width="34" height="34" alt=""></div><h3>A band that listens</h3><p>Detects your key and energy and plays along. Or press “AI plays all” and the band performs a full arrangement alone.</p></div>
   </div>
 </div></section>
 
 <section id="instruments"><div class="wrap">
-  <h2>Instruments</h2><p class="sub">Choose one, play along with the band — or play nothing and let the AI do it all.</p>
+  <h2>Instruments</h2><p class="sub">Choose one, play along with the band, or play nothing and let the AI do it all.</p>
   <div class="tabs" id="tabs"></div>
   <div class="inst" id="inst"></div>
 </div></section>
@@ -137,15 +137,15 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
   <h2>Meet your band</h2><p class="sub">Five 3D-rendered buddies on a compact stage above you. They bounce to the beat, nod on every note and sing along. Click one here (or in the app) to mute it.</p>
   <div class="buddies" id="buddies"></div>
   <div class="shot reveal" style="margin-top:32px"><img src="img/band.png" alt="The five 3D band buddies on stage"></div>
-  <p class="cap">The stage, as rendered by the app’s own software 3D engine (no 3D library — NumPy + OpenCV).</p>
-  <div class="note" style="margin-top:14px;color:var(--mute);font-size:14px">Honest note: the agents are rule-based musicians sharing a “conductor” (key, tempo, energy) — not neural networks or LLMs.</div>
+  <p class="cap">The stage, as rendered by the app’s own software 3D engine (no 3D library, NumPy + OpenCV).</p>
+  <div class="note" style="margin-top:14px;color:var(--mute);font-size:14px">Honest note: the agents are rule-based musicians sharing a “conductor” (key, tempo, energy), not neural networks or LLMs.</div>
 </div></section>
 
 <section id="try"><div class="wrap">
   <h2>Try the sounds</h2><p class="sub">A tiny in-browser taste using the Web Audio API. The real app uses your hands and a webcam.</p>
   <div class="play">
-    <div class="box"><h3>🎹 Piano</h3><div class="keys" id="keys"></div><p class="note">Click the keys, or press <b>A S D F G H J K</b> (white) and <b>W E T Y U</b> (black).</p></div>
-    <div class="box"><h3>🥁 Drum pads</h3><div class="pads" id="pads"></div><p class="note">Click, or press <b>1–8</b>.</p></div>
+    <div class="box"><h3>Piano</h3><div class="keys" id="keys"></div><p class="note">Click the keys, or press <b>A S D F G H J K</b> (white) and <b>W E T Y U</b> (black).</p></div>
+    <div class="box"><h3>Drum pads</h3><div class="pads" id="pads"></div><p class="note">Click, or press <b>1 to 8</b>.</p></div>
   </div>
 </div></section>
 
@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
     <div class="stat"><b>0.02 ms</b><span>gesture inference per hand</span></div>
     <div class="stat"><b>~6 ms</b><span>to draw the 3D band per frame</span></div>
   </div>
-  <div class="tags"><span>Python 3.12</span><span>MediaPipe Tasks</span><span>OpenCV</span><span>NumPy</span><span>sounddevice</span><span>scikit-learn (training)</span><span>Karplus–Strong synthesis</span><span>Krumhansl–Schmuckler key finding</span><span>software 3D + two-bone IK</span></div>
+  <div class="tags"><span>Python 3.12</span><span>MediaPipe Tasks</span><span>OpenCV</span><span>NumPy</span><span>sounddevice</span><span>scikit-learn (training)</span><span>Karplus-Strong synthesis</span><span>Krumhansl-Schmuckler key finding</span><span>software 3D + two-bone IK</span></div>
 </div></section>
 
 <section id="run"><div class="wrap">
@@ -176,7 +176,7 @@ cd ai-virtual-orchestra
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python main.py</pre>
-  <p class="note">Keys: <b>1–4</b> instruments · <b>B</b> band on/off · <b>K</b> change key · <b>= / -</b> tempo · <b>H</b> help · <b>Q</b> quit</p>
+  <p class="note">Keys: <b>1 to 4</b> instruments · <b>B</b> band on/off · <b>K</b> change key · <b>= / -</b> tempo · <b>H</b> help · <b>Q</b> quit</p>
 </div></section>
 
 <footer><div class="wrap">Built with computer vision and a lot of tiny sine waves. · <a href="https://github.com/DG3-here/ai-virtual-orchestra" target="_blank" rel="noopener">Source on GitHub</a></div></footer>
@@ -188,10 +188,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // ---------- instrument tabs
 const INST=[
- {n:'Guitar',img:'band.png',t:'Draw strings in the air',p:'Pinch thumb + index, drag, release — a string appears. Swipe a fingertip across it to pluck. Longer string = lower note.',l:['Karplus–Strong plucked-string synthesis','Side-crossing detection with a dead-band: no missed or double notes','Pose control: peace = power chord, fist = palm-mute']},
+ {n:'Guitar',img:'band.png',t:'Draw strings in the air',p:'Pinch thumb + index, drag, release, a string appears. Swipe a fingertip across it to pluck. Longer string = lower note.',l:['Karplus-Strong plucked-string synthesis','Side-crossing detection with a dead-band: no missed or double notes','Pose control: peace = power chord, fist = palm-mute']},
  {n:'Drums',img:'drums.jpg',t:'Eight pads, overshoot allowed',p:'Strike a pad with any fingertip or fist. Faster strike = louder.',l:['Swept-path hit test against each pad','Downward entry needs little speed; sideways needs a lot','Synthesized kick, snare, hats, toms, crash and ride']},
- {n:'Piano',img:'piano.jpg',t:'A full keyboard on screen',p:'25 keys (C4–C6), every key labelled and lit under your fingers.',l:['Hold to sustain, lift to release','Black keys are hit-tested first','Additive synthesis with hammer thump']},
- {n:'AI plays all',img:'auto.jpg',t:'Hands off — the band takes over',p:'Intro → verse → chorus → verse over 16 bars, with a chord strip that follows the song. Press K to change key.',l:['Conductor drives energy and key itself','Soloist improvises scale motifs','All five buddies play, nobody sits out']}
+ {n:'Piano',img:'piano.jpg',t:'A full keyboard on screen',p:'25 keys (C4 to C6), every key labelled and lit under your fingers.',l:['Hold to sustain, lift to release','Black keys are hit-tested first','Additive synthesis with hammer thump']},
+ {n:'AI plays all',img:'auto.jpg',t:'Hands off, the band takes over',p:'Intro → verse → chorus → verse over 16 bars, with a chord strip that follows the song. Press K to change key.',l:['Conductor drives energy and key itself','Soloist improvises scale motifs','All five buddies play, nobody sits out']}
 ];
 const tabs=document.getElementById('tabs'),inst=document.getElementById('inst');
 function show(i){[...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));const d=INST[i];

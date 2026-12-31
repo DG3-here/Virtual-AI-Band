@@ -5,3 +5,4 @@ __pycache__/
 models/
 .vercel/
 .vercel
+PROJECT_NOTES.md
